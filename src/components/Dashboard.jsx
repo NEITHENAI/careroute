@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, User, ArrowRight, Zap, Microscope, Pill, Activity, AlertCircle } from 'lucide-react';
+import { Bell, User, ArrowRight, Zap, Microscope, Pill, Activity, AlertCircle, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import logo from '../assets/logo.jpg';
 
@@ -8,6 +8,7 @@ import { useGlobalState } from '../context/GlobalState';
 import { useState, useEffect } from 'react';
 
 const Dashboard = () => {
+  const navigate = useNavigate();
   const { user, setCareRoute } = useGlobalState();
   const [panicCountdown, setPanicCountdown] = useState(null);
 
@@ -102,8 +103,35 @@ const Dashboard = () => {
           <QuickActionCard icon={<Microscope size={20} />} label="Book Lab" color="#3b82f6" to="/care" />
           <QuickActionCard icon={<Pill size={20} />} label="Order Meds" color="#10b981" to="/pharmacy" />
           <QuickActionCard icon={<Activity size={20} />} label="Clinician" color="#f59e0b" to="/care" />
+          <QuickActionCard icon={<Heart size={20} />} label="Specialized" color="#ec4899" to="/specialized-care" />
         </div>
       </section>
+
+      {/* Specialized Care Banner */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        onClick={() => navigate('/specialized-care')}
+        className="card"
+        style={{
+          background: 'linear-gradient(135deg, #0f766e 0%, #2dd4bf 100%)',
+          color: 'white',
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '16px'
+        }}
+      >
+        <div style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Heart size={24} />
+        </div>
+        <div style={{ flex: 1 }}>
+          <p style={{ fontSize: '14px', fontWeight: '700' }}>Chronic & Elderly Care</p>
+          <p style={{ fontSize: '11px', opacity: 0.85 }}>Long-term health programs tailored for you</p>
+        </div>
+        <ArrowRight size={20} />
+      </motion.div>
 
       {/* Daily Health Summary */}
       <section className="card">

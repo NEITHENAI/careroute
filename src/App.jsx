@@ -7,6 +7,7 @@ import CareHub from './components/CareHub';
 import PharmacyHub from './components/PharmacyHub';
 import HealthVault from './components/HealthVault';
 import InsurancePortal from './components/InsurancePortal';
+import SpecializedCare from './components/SpecializedCare';
 
 import { GlobalStateProvider } from './context/GlobalState';
 
@@ -22,6 +23,7 @@ function App() {
             <Route path="/pharmacy" element={<PharmacyHub />} />
             <Route path="/vault" element={<HealthVault />} />
             <Route path="/insurance" element={<InsurancePortal />} />
+            <Route path="/specialized-care" element={<SpecializedCare />} />
           </Routes>
         </Layout>
       </Router>
